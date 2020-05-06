@@ -1,15 +1,24 @@
 ### Commands to update this repository
 
-Let the branch `spf4.mark` point to the last imported commit in the origin spf4 repo that is available as `remotes/origin/master`
-It can be initially (when the branches a synced) created as
+Let the branch `spf4.mark` point to the last imported commit in the origin spf4 repo, that is available as `remotes/origin/master`.
+It can be initially (when the branches are synced) created as:
 ```
+git remote add origin https://github.com/rufig/spf.git
 git branch spf4.mark remotes/origin/master
 ```
 
-The commands to import new commits from the spf4 orig repo
+Another way is to find the last imported commit id by the commit message as:
+```
+git log -1
+git log --grep "<message>" origin
+git branch spf4.mark <commit-id>
+```
+
+
+The commands to import the new commits from the spf4 orig repo are the following:
 ```
 # the current branch is master
-# just for check:
+# just to check:
 git status
 
 # fetch new commits
