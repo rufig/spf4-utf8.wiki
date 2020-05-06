@@ -1,6 +1,6 @@
 ### Commands to update this repository
 
-The branch `spf4.mark` points to the last imported commit in the origin spf4 repo that is available as `remotes/origin/master`
+Let the branch `spf4.mark` points to the last imported commit in the origin spf4 repo that is available as `remotes/origin/master`
 It can be initially (when the branches a synced) created as
 ```
 git branch spf4.mark remotes/origin/master
