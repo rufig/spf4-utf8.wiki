@@ -1,36 +1,50 @@
 ### Commands to update this repository
 
-Let the branch `spf4.mark` point to the last imported commit in the origin spf4 repo, that is available as `remotes/origin/master`.
-It can be initially (when the branches are synced) created as:
+Make sure the original SP-Forth/4 repository is available as the `spf4` remote and it's updated:
 ```
-git remote add origin https://github.com/rufig/spf.git
-git branch spf4.mark remotes/origin/master
+git remote add spf4 https://github.com/rufig/spf.git
+git fetch spf4
 ```
 
-Another way is to find the last imported commit id by the commit message as:
+Let the branch `spf4.mark` point to the last imported commit in the _original_ spf4 repo, that is available as `remotes/spf4/master`.
+It can be initially (when the branches **are synced**) created as:
 ```
-git log -1
-git log --grep "<message>" origin
+git branch spf4.mark remotes/spf4/master
+```
+
+Another way is to find the commit id in the remote `spf4/master` by the last commit message as:
+```
+git pull --ff-only # make sure it's updated
+git log -1 --oneline --fixed-strings --grep="$(git log --format=format:'%s' -1)" spf4/master
 git branch spf4.mark <commit-id>
 ```
 
 
-The commands to import the new commits from the spf4 orig repo are the following:
+The commands to import the new commits from the spf4 original repo are as follows:
 ```
+# (in the root of the working directory)
 # the current branch is master
 # just to check:
 git status
 
-# fetch new commits
-git fetch origin
+# fetch new commits (if they were not fetched yet)
+git fetch spf4
 
 # import
-git format-patch -k --stdout spf4.mark..origin | sed -r 's/\r$//' | iconv --from-code=Windows-1251 --to-code=UTF-8 | git am -k
-
-# If all is right, update spf4.mark
-git fetch . origin:spf4.mark
+git format-patch -k --stdout spf4.mark..spf4/master | sed -r 's/\r$//' | iconv --from-code=Windows-1251 --to-code=UTF-8 | git am -k
 
 # send to the github server
 git push
 
+# If all is right, update the branch `spf4.mark`:
+git fetch . spf4/master:spf4.mark
+# "." means that the local repository is used as a remote.
 ```
+
+NB: If some changed file is already encoded in UTF-8, the `iconv` command will produce incorrect patch for the corresponding commit. And then an error will occur on applying this patch. It can be fixed manually as
+```
+git format-patch -k --stdout -1 {commit-id} | git apply
+git am --continue
+```
+
+Another way is to generate patch separately for each commit and translate encoding via `enconv` (that detects the source encoding automatically).
