@@ -2,12 +2,18 @@
 
 Make sure the original SP-Forth/4 repository is available as the `spf4` remote and it's updated:
 ```
+git remote -v
+git fetch spf4
+```
+
+Or add this remote if it's absent:
+```
 git remote add spf4 https://github.com/rufig/spf.git
 git fetch spf4
 ```
 
-Let the branch `spf4.mark` point to the last imported commit in the _original_ spf4 repo, that is available as `remotes/spf4/master`.
-It can be initially (when the branches **are synced**) created as:
+Let the branch `spf4.mark` point to the last **imported** commit in the _original_ spf4 repo, that is available as `remotes/spf4/master`.
+It can be _initially_ (when the branches **are synced**) created as:
 ```
 git branch spf4.mark remotes/spf4/master
 ```
