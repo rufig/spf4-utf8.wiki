@@ -54,3 +54,22 @@ git am --continue
 ```
 
 Another way is to generate patch separately for each commit and translate encoding via `enconv` (that detects the source encoding automatically).
+But it does not help if the patch file contains fragments in different encodings.
+
+If `git am` has failed due to this problem, with an error message like:
+```
+error: patch failed: devel/~micro/AUTOPUSH/interface.f:15
+error: devel/~micro/AUTOPUSH/interface.f: patch does not apply
+Patch failed at 0018 FAC devel -- refactoring, migration to name tokens API
+hint: Use 'git am --show-current-patch' to see the failed patch
+When you have resolved this problem, run "git am --continue".
+```
+
+Then the following commands can be used in the clean working directory:
+```
+wiggle --merge --replace --patch .git/rebase-apply/0018   # the number from error message
+git diff   # ensure that all changes are correctly applied
+find . -not -path './.git/*' -type f -name '*.porig' -delete   # remove orig copies
+git add -a
+git am --continue
+```
