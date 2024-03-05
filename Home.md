@@ -65,7 +65,7 @@ hint: Use 'git am --show-current-patch' to see the failed patch
 When you have resolved this problem, run "git am --continue".
 ```
 
-Then the following commands can be used in the clean working directory:
+Then the following commands can be also used in the clean working directory:
 ```
 wiggle --merge --replace --patch .git/rebase-apply/0018   # the number from error message
 git diff   # ensure that all changes are correctly applied
