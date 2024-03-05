@@ -37,7 +37,7 @@ git status
 git fetch spf4
 
 # import
-git format-patch -k --stdout spf4.mark..spf4/master | sed -r 's/\r$//' | iconv --from-code=Windows-1251 --to-code=UTF-8 | git am -k
+git format-patch -k --stdout spf4.mark..spf4/master | sed -r 's/\r$//' | iconv --from-code=Windows-1251 --to-code=UTF-8 | git am -k --committer-date-is-author-date
 
 # send to the github server
 git push
