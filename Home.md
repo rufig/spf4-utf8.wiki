@@ -13,7 +13,7 @@ git fetch spf4
 ```
 
 Let the branch `spf4.mark` point to the last **imported** commit in the _original_ spf4 repo, that is available as `remotes/spf4/master`.
-It can be _initially_ (when the branches **are synced**) created as:
+It can be _initially_ (when the branches `origin/master` and `spf4/master` **are synced**) created as:
 ```
 git branch spf4.mark remotes/spf4/master
 ```
