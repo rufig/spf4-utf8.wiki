@@ -22,7 +22,7 @@ Another way is to find the commit id in the remote `spf4/master` by the last com
 ```
 git pull --ff-only # make sure it's updated
 git log -1 --oneline --fixed-strings --grep="$(git log --format=format:'%s' -1)" spf4/master
-git branch spf4.mark <commit-id>
+git branch --force spf4.mark <commit-id>
 ```
 
 
