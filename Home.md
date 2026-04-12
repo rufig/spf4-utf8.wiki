@@ -73,3 +73,7 @@ find . -not -path './.git/*' -type f -name '*.porig' -delete   # remove orig cop
 git add -a
 git am --continue
 ```
+
+### Note
+
+For all new commits in this repository, the commit date is reset to the author date during the encoding conversion process. Therefore, the order of commits differs from the [original repository](https://github.com/rufig/spf/commits/master/), as GitHub orders them by author date.
