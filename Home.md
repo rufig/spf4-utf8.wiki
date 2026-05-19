@@ -1,4 +1,4 @@
-### Commands to update this repository
+## Commands to update this repository
 
 Make sure the original SP-Forth/4 repository is available as the `spf4` remote and it's updated:
 ```
@@ -47,11 +47,33 @@ git fetch . spf4/master:spf4.mark
 # "." means that the local repository is used as a remote.
 ```
 
-NB: If some changed file is already encoded in UTF-8, the `iconv` command will produce incorrect patch for the corresponding commit. And then an error will occur on applying this patch. It can be fixed manually as
+### Solving problems
+
+If some changed file is already encoded in UTF-8, the `iconv` command will produce incorrect patch for the corresponding commit. And then an error will occur on applying this patch. 
+An error message example:
 ```
+Patch failed at 0026 ADD lib ext spf4e -- an extended executable
+hint: Use 'git am --show-current-patch=diff' to see the failed patch
+When you have resolved this problem, run "git am --continue".
+```
+
+This issue can be fixed manually as:
+```sh
 git format-patch -k --stdout -1 {commit-id} | git apply
 git am --continue
 ```
+
+Or as following:
+```sh
+# optionally, edit .git/rebase-apply/0026 
+# then
+git apply --reject .git/rebase-apply/0026
+# or edit files at this stage,
+# then
+git add -u
+git am --continue
+```
+
 
 Another way is to generate patch separately for each commit and translate encoding via `enconv` (that detects the source encoding automatically).
 But it does not help if the patch file contains fragments in different encodings.
